@@ -36,7 +36,7 @@ column. Table contents are never transferred.
 - 🎨 **Modern UI**: Clean, responsive interface with modal dialogs
 - 📋 **Copy to Clipboard**: One-click copy of generated SQL statements
 - 🔄 **Bidirectional Sync**: Sync from Dev to Prod or Prod to Dev
-- ⚡ **Fast Dashboard**: Difference counts are cached and refreshed on demand, per pair, per group or all at once
+- ⚡ **Fast Dashboard**: Difference counts are cached and refreshed on demand, per pair or per group; opening the dashboard contacts no endpoint
 
 ## 📦 What It Detects
 

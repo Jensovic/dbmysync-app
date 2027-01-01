@@ -79,11 +79,11 @@ changes a database itself: it shows SQL that you run by hand.
 
 ## Request lifecycle: dashboard
 
-The dashboard never compares on page load. It renders cached counts and then:
+Opening the dashboard contacts no endpoint. It renders cached counts and grey
+traffic lights, then:
 
-- `ajax=smoke_test` per pair: two health checks, result drives the traffic lights.
-- `ajax=refresh_pair` only when a refresh button is pressed: health checks plus,
-  if both are green, a full comparison. Details in
+- `ajax=refresh_pair` only when a refresh button (group or pair) is pressed:
+  health checks plus, if both are green, a full comparison. Details in
   [main-application/dashboard.md](../main-application/dashboard.md).
 
 Secrets never reach the browser: AJAX calls pass the pair ID and the server

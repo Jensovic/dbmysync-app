@@ -287,13 +287,7 @@ document.addEventListener('DOMContentLoaded', function() {
     env2SecretField.addEventListener('blur', validateEnv2);
     env2SecretField.addEventListener('input', validateEnv2);
 
-    // Validate on page load if values exist
-    if (env1UrlField.value.trim()) {
-        validateEnv1();
-    }
-    if (env2UrlField.value.trim()) {
-        validateEnv2();
-    }
+    // No check on page load: opening the form must not contact any endpoint
 });
 </script>
 

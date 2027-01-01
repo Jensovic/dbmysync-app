@@ -33,7 +33,7 @@ active pair uses them.
 ### `sync_history`
 
 One row per opened comparison (`action=compare`), **not** per dashboard
-refresh, so "refresh all" cannot drown the real runs.
+refresh, so group refreshes cannot drown the real runs.
 
 `tool_pair_id`, `synced_at`, `env1_status`, `env2_status`
 (`success`/`error`), `differences_found`, `error_message`.

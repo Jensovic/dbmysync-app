@@ -69,8 +69,8 @@ Get ready-to-use SQL statements to sync your databases.
 
 Every tool pair shows a badge with the number of structural differences between
 its two environments. That number is the **result of the last check**, stored on
-the tool pair itself - opening the dashboard does not compare any schemas, so
-the page loads at the same speed no matter how many pairs are configured.
+the tool pair itself - opening the dashboard contacts no endpoint at all, so the
+page loads at the same speed no matter how many pairs are configured.
 
 | Badge | Meaning |
 | ----- | ------- |
@@ -84,9 +84,9 @@ old a number is.
 
 ### Refreshing
 
-Three refresh buttons, all doing the same thing at a different scope:
+Nothing is checked until you press refresh. Two buttons do the same thing at a
+different scope:
 
-- **Alle aktualisieren** in the page header - every tool pair
 - the icon in a group header - that group only
 - the icon in a table row - that single pair
 
@@ -97,7 +97,7 @@ downloads are skipped (they would only hit the same failure) and the badge turns
 red - a stale count next to a red light would look like a current result.
 
 Pairs are processed one after another rather than all at once, because a single
-check means two full schema downloads.
+check means two full schema downloads and many pairs share one live server.
 
 Opening the full comparison view also updates the stored count, so the badge
 matches what you just looked at.
@@ -114,9 +114,9 @@ Collapsed groups are remembered in `localStorage` per browser.
 
 ### Endpoint traffic lights
 
-Next to each environment name, refreshed automatically on page load (a cheap
-health check, no schema downloads):
+Next to each environment name, updated only by a refresh:
 
+- ⚪ not checked since the page was opened
 - 🟢 endpoint answered
 - 🟡 endpoint found, but the secret was rejected
 - 🔴 not reachable

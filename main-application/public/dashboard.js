@@ -1,45 +1,25 @@
 /**
  * DbMySync dashboard
  *
- * Two independent jobs on this page:
- *  - the endpoint traffic lights, checked automatically on load
- *  - the difference counts, which are rendered from the last stored result and
- *    only re-checked when the user presses one of the refresh buttons
+ * Opening the page contacts no endpoint at all. Traffic lights and difference
+ * counts are only checked when the user presses refresh on a group or on a
+ * single pair, and then strictly one pair after another (many pairs point at
+ * the same live server, which blocks clients that open too many connections).
  */
 
-// Endpoint smoke test: one request per tool pair, both environments checked server side
+// Traffic light next to an environment name
 function applySmokeStatus(dot, level, message) {
     dot.className = 'status-dot status-' + level;
     dot.title = message;
     dot.setAttribute('aria-label', 'Status: ' + message);
 }
 
-async function runSmokeTest(pairId, dots) {
-    try {
-        const response = await fetch('index.php?ajax=smoke_test&id=' + encodeURIComponent(pairId));
-        const data = await response.json();
-
-        dots.forEach(dot => {
-            const result = data[dot.dataset.smokeEnv];
-
-            if (result) {
-                applySmokeStatus(dot, result.level, result.message);
-            } else {
-                applySmokeStatus(dot, 'error', data.message || 'Unbekannter Fehler');
-            }
-        });
-    } catch (error) {
-        dots.forEach(dot => applySmokeStatus(dot, 'error', 'Statusprüfung fehlgeschlagen'));
-    }
-}
-
 // --------------------------------------------------------------------------
 // On-demand refresh
 //
 // The badges are rendered from the last stored result, so a page load costs no
-// endpoint traffic beyond the health check. A refresh button re-checks its
-// pairs on demand: one request per pair that updates both traffic lights and
-// the difference count, so the two can never disagree about reachability.
+// endpoint traffic. A refresh button re-checks its pairs on demand: one request
+// per pair that updates both traffic lights and the difference count, so the two can never disagree about reachability.
 // A check means two full schema downloads, so pairs run one after another
 // instead of firing every pair at its endpoints at once.
 // --------------------------------------------------------------------------
@@ -246,33 +226,15 @@ function initGroupCollapsing() {
 }
 
 function pairIdsForScope(scope, value) {
-    let selector = '.diff-badge[data-diff-pair]';
-
-    if (scope === 'pair') {
-        selector = '.diff-badge[data-diff-pair="' + value + '"]';
-    } else if (scope === 'group') {
-        selector = 'tr[data-pair-group="' + value + '"] .diff-badge[data-diff-pair]';
-    }
+    const selector = scope === 'group'
+        ? 'tr[data-pair-group="' + value + '"] .diff-badge[data-diff-pair]'
+        : '.diff-badge[data-diff-pair="' + value + '"]';
 
     return Array.from(document.querySelectorAll(selector)).map(badge => badge.dataset.diffPair);
 }
 
 document.addEventListener('DOMContentLoaded', function() {
     initGroupCollapsing();
-
-    const byPair = new Map();
-
-    document.querySelectorAll('.status-dot[data-smoke-pair]').forEach(dot => {
-        const pairId = dot.dataset.smokePair;
-        if (!byPair.has(pairId)) {
-            byPair.set(pairId, []);
-        }
-        byPair.get(pairId).push(dot);
-    });
-
-    // Only the cheap health check runs automatically - difference counts wait
-    // for an explicit refresh
-    byPair.forEach((dots, pairId) => runSmokeTest(pairId, dots));
 
     document.querySelectorAll('.btn-refresh').forEach(button => {
         button.addEventListener('click', function() {

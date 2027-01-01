@@ -46,7 +46,7 @@ if (!function_exists('formatDate')) {
 
 if (!function_exists('statusDot')) {
     /**
-     * Placeholder for the endpoint smoke test - filled in by the dashboard script.
+     * Traffic light of one environment - grey until the pair is refreshed.
      *
      * @param int    $pairId Tool pair the dot belongs to
      * @param string $env    'env1' or 'env2'
@@ -54,8 +54,8 @@ if (!function_exists('statusDot')) {
     function statusDot(int $pairId, string $env): string
     {
         return sprintf(
-            '<span class="status-dot status-checking" data-smoke-pair="%d" data-smoke-env="%s"'
-            . ' role="img" title="Status wird gepr&uuml;ft&hellip;" aria-label="Status wird gepr&uuml;ft"></span>',
+            '<span class="status-dot" data-smoke-pair="%d" data-smoke-env="%s"'
+            . ' role="img" title="Nicht gepr&uuml;ft - auf Aktualisieren klicken" aria-label="Status: nicht gepr&uuml;ft"></span>',
             $pairId,
             htmlspecialchars($env)
         );
@@ -215,22 +215,20 @@ if (!function_exists('diffRefreshButton')) {
     /**
      * Refresh button for the difference count.
      *
-     * @param string $scope 'all', 'group' or 'pair'
-     * @param string $value Scope target: '' for all, group id (or 'none'), or pair id
+     * @param string $scope 'group' or 'pair'
+     * @param string $value Scope target: group id (or 'none'), or pair id
      * @param string $label Accessible label / tooltip
      * @param string $class Extra CSS classes
-     * @param string $text  Optional visible text next to the icon
      */
-    function diffRefreshButton(string $scope, string $value, string $label, string $class = '', string $text = ''): string
+    function diffRefreshButton(string $scope, string $value, string $label, string $class = ''): string
     {
         return sprintf(
-            '<button type="button" class="btn btn-refresh %s" data-refresh-scope="%s" data-refresh-value="%s" %s>%s%s</button>',
+            '<button type="button" class="btn btn-refresh %s" data-refresh-scope="%s" data-refresh-value="%s" %s>%s</button>',
             htmlspecialchars($class),
             htmlspecialchars($scope),
             htmlspecialchars($value),
             iconButtonAttrs($label),
-            icon('refresh'),
-            $text === '' ? '' : '<span class="btn-refresh-text">' . htmlspecialchars($text) . '</span>'
+            icon('refresh')
         );
     }
 }

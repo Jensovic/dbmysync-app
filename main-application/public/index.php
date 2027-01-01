@@ -91,32 +91,6 @@ function handleAjax()
         return;
     }
 
-    if ($ajaxAction === 'smoke_test') {
-        $pairId = $_GET['id'] ?? null;
-
-        if (!$pairId) {
-            echo json_encode(['success' => false, 'message' => 'ID is required']);
-            return;
-        }
-
-        $pair = (new ToolPair())->getById((int) $pairId);
-
-        if (!$pair) {
-            echo json_encode(['success' => false, 'message' => 'Tool pair not found']);
-            return;
-        }
-
-        // Secrets stay on the server - the dashboard only receives the resulting status
-        $client = new EndpointClient();
-
-        echo json_encode([
-            'success' => true,
-            'env1' => smokeTestEnvironment($client, $pair['env1_url'], $pair['env1_secret']),
-            'env2' => smokeTestEnvironment($client, $pair['env2_url'], $pair['env2_secret'])
-        ]);
-        return;
-    }
-
     // One request per pair: health check first, difference count only if both
     // endpoints answer. Keeping the two together means the traffic lights and
     // the badge can never disagree about whether an endpoint is reachable.
@@ -183,7 +157,7 @@ function compareAndStore(ToolPair $model, array $pair): array
         $count = $comparator->countDifferences($differences);
 
         // Cache the result so the dashboard can render it without re-comparing.
-        // Deliberately no sync_history entry - "refresh all" would otherwise
+        // Deliberately no sync_history entry - group refreshes would otherwise
         // drown the real comparison runs.
         $model->updateDiffResult((int) $pair['id'], $count, 'ok');
 

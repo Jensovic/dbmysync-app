@@ -4,16 +4,19 @@ Code: `views/dashboard.php`, `views/helpers.php`, `public/dashboard.js`,
 AJAX handlers in `public/index.php`. User-facing description:
 [main-application/README.md](../../main-application/README.md#dashboard).
 
-## Two independent mechanisms
+## Traffic lights and badge
 
 | | Traffic lights | Difference badge |
 |---|---|---|
 | Shows | Can each endpoint be reached? | How many structural differences? |
-| Source | live, `ajax=smoke_test` | cached `tool_pairs.last_diff_*` |
-| When | automatically on every page load | only on refresh or when a comparison is opened |
+| Source | live, `ajax=refresh_pair` | cached `tool_pairs.last_diff_*` |
+| When | only on refresh; grey after every page load | only on refresh or when a comparison is opened |
 | Cost | 2 small health requests per pair | 2 full schema downloads per pair |
 
-The split exists because comparing all pairs on every page load was too slow.
+**Opening the dashboard contacts no endpoint** (since 2027-01-01). Before, every
+page load fired a health check at all pairs in parallel. Most pairs point at the
+same live server, and the hosting provider blocks clients that do that. For the
+same reason there is no "refresh all" button any more.
 
 ## Badge states
 
@@ -31,7 +34,7 @@ The tooltip always includes the check time.
 
 ## Refresh flow
 
-Buttons exist for all pairs (header), one group, and one pair. All call
+Buttons exist for one group and one pair. Both call
 `refreshPairs(pairIds)` in `dashboard.js`, which appends to a queue.
 `processRefreshQueue()` handles **one pair at a time** (each check means two
 full schema downloads), calling `ajax=refresh_pair`:

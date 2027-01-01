@@ -8,9 +8,6 @@ ob_start();
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
     <h2>Tool Pairs</h2>
     <span class="btn-group">
-        <?php if (!empty($groupedPairs)): ?>
-            <?= diffRefreshButton('all', '', 'Differenzen aller Tool Pairs neu ermitteln', 'btn-refresh-all', 'Alle aktualisieren') ?>
-        <?php endif; ?>
         <a href="?action=add" class="btn btn-success"><?= icon('add') ?>Add New Tool Pair</a>
     </span>
 </div>

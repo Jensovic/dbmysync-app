@@ -42,7 +42,6 @@ deleted (`Group::deleteUnused`).
 | `ajax` | Parameters | Used by | Does |
 |---|---|---|---|
 | `validate_endpoint` | `url`, `secret` | form, while typing | One health check, returns `status` = `success` / `auth_failed` / `not_found` / `unreachable` |
-| `smoke_test` | `id` | dashboard on load | Health check of both environments → traffic light levels |
 | `refresh_pair` | `id` | dashboard refresh buttons | Health checks, then compare and cache the count if both are green |
 
 Traffic light levels (`smokeTestEnvironment()`):
